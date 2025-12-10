@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marble Background Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .demo-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.75);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(232, 180, 184, 0.15);
+        }
+
+        .demo-header h1 {
+            font-size: 3rem;
+            color: #c28489;
+            margin-bottom: 1rem;
+        }
+
+        .demo-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .demo-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.75);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(232, 180, 184, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 15px 55px rgba(232, 180, 184, 0.2);
+        }
+
+        .demo-card h3 {
+            color: #d19ca1;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .demo-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .swatch-white { background: #ffffff; }
+        .swatch-cream { background: #fef9f8; }
+        .swatch-pink-soft { background: #f4d4d6; }
+        .swatch-pink-medium { background: #e8b4d0; }
+        .swatch-pink-accent { background: #d89fb8; }
+        .swatch-gold-rich { background: #d4af37; }
+        .swatch-gold-rose { background: #e8b4a6; }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.85);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(232, 180, 184, 0.15);
+        }
+
+        .controls button {
+            background: linear-gradient(135deg, #d19ca1, #c28489);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .controls button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(210, 156, 161, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .demo-header h1 {
+                font-size: 2rem;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                top: auto;
+                bottom: 20px;
+                right: 50%;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="toggleAnimation()">Pausa/Play</button>
+    </div>
+
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>Marble Background Effect</h1>
+            <p>Sfondo animato con pattern marmo rosa-oro elegante</p>
+            <div class="color-palette">
+                <div class="color-swatch swatch-white"></div>
+                <div class="color-swatch swatch-cream"></div>
+                <div class="color-swatch swatch-pink-soft"></div>
+                <div class="color-swatch swatch-pink-medium"></div>
+                <div class="color-swatch swatch-pink-accent"></div>
+                <div class="color-swatch swatch-gold-rose"></div>
+                <div class="color-swatch swatch-gold-rich"></div>
+            </div>
+        </div>
+
+        <div class="demo-grid">
+            <div class="demo-card">
+                <h3>Tonalità Bianco-Rosate</h3>
+                <p>Base elegante con sfumature che vanno dal bianco puro al rosa tenue, creando un effetto delicato e raffinato.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>Venature Rosa Acceso</h3>
+                <p>Pattern organici di venature in tonalità rosa più intense che attraversano lo sfondo, creando movimento e dinamicità.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>Dettagli Oro</h3>
+                <p>Accenti dorati strategicamente posizionati che aggiungono un tocco di lusso e raffinatezza al design complessivo.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>Animazione Fluida</h3>
+                <p>Movimento lento e organico che simula il flusso naturale del marmo, con transizioni morbide e continue.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>Glassmorphism</h3>
+                <p>Le card utilizzano effetti di vetro sfumato per integrarsi perfettamente con lo sfondo marmo animato.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>Performance Ottimizzate</h3>
+                <p>Rendering efficiente con Canvas API e campionamento ottimizzato per garantire fluidità su tutti i dispositivi.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/animated-background.js"></script>
+    <script>
+        let isPaused = false;
+
+        function toggleAnimation() {
+            if (window.marbleBackground) {
+                if (isPaused) {
+                    window.marbleBackground.animate();
+                } else {
+                    if (window.marbleBackground.animationFrame) {
+                        cancelAnimationFrame(window.marbleBackground.animationFrame);
+                        window.marbleBackground.animationFrame = null;
+                    }
+                }
+                isPaused = !isPaused;
+            }
+        }
+
+        // Log per verificare il caricamento
+        console.log('Marble Demo loaded');
+        setTimeout(() => {
+            console.log('Marble Background instance:', window.marbleBackground);
+        }, 1000);
+    </script>
+</body>
+</html>
