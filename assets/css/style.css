@@ -164,17 +164,20 @@ p {
   top: 0;
   width: 100%;
   padding: 1rem 0;
-  background: rgba(253, 252, 252, 0.92);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(232, 180, 184, 0.1);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(25px) saturate(180%);
+  border-bottom: 1px solid rgba(232, 180, 184, 0.20);
   z-index: 1000;
   transition: var(--transition-smooth);
+  box-shadow: 0 4px 20px rgba(232, 180, 184, 0.08);
 }
 
 .navbar.scrolled {
-  background: rgba(253, 252, 252, 0.96);
-  box-shadow: var(--shadow-soft);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px) saturate(200%);
+  box-shadow: 0 8px 32px rgba(232, 180, 184, 0.12);
   padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(232, 180, 184, 0.25);
 }
 
 .nav-container {
@@ -272,9 +275,10 @@ p {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(254,254,254,0.9) 50%, rgba(249,232,234,0.8) 100%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(254,254,254,0.70) 50%, rgba(249,232,234,0.60) 100%);
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(10px);
 }
 
 .hero::before {
@@ -514,7 +518,9 @@ p {
 
 /* About Section Raffinata */
 .about {
-  background: rgba(254,254,254,0.6);
+  background: rgba(254,254,254,0.45);
+  backdrop-filter: blur(15px) saturate(120%);
+  position: relative;
 }
 
 .about-content {
@@ -565,7 +571,9 @@ p {
 .stat-item {
   text-align: center;
   padding: 2rem 1.5rem;
-  background: var(--cream-white);
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 180, 184, 0.25);
   border-radius: 20px;
   box-shadow: var(--shadow-soft);
   transition: var(--transition-smooth);
@@ -617,7 +625,9 @@ p {
 
 .service-card {
   padding: 3rem 2.5rem;
-  background: var(--cream-white);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 180, 184, 0.25);
   border-radius: 25px;
   box-shadow: var(--shadow-soft);
   transition: var(--transition-smooth);
@@ -813,7 +823,9 @@ p {
 
 /* Skills Section Raffinata */
 .skills {
-  background: rgba(254,254,254,0.6);
+  background: rgba(254,254,254,0.45);
+  backdrop-filter: blur(15px) saturate(120%);
+  position: relative;
 }
 
 .skills-grid {
@@ -823,7 +835,9 @@ p {
 }
 
 .skill-item {
-  background: var(--cream-white);
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 180, 184, 0.25);
   padding: 2.5rem 2rem;
   border-radius: 20px;
   box-shadow: var(--shadow-soft);
@@ -890,7 +904,9 @@ p {
 
 /* Testimonials Section Elegante */
 .testimonials {
-  background: rgba(254,254,254,0.5);
+  background: rgba(254,254,254,0.40);
+  backdrop-filter: blur(15px) saturate(120%);
+  position: relative;
 }
 
 .testimonials-container {
@@ -900,7 +916,9 @@ p {
 }
 
 .testimonial-item {
-  background: var(--cream-white);
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 180, 184, 0.25);
   padding: 4rem 3rem;
   border-radius: 25px;
   box-shadow: var(--shadow-soft);
@@ -991,7 +1009,9 @@ p {
 }
 
 .contact-info {
-  background: var(--cream-white);
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 180, 184, 0.25);
   padding: 4rem 3rem;
   border-radius: 25px;
   box-shadow: var(--shadow-soft);
@@ -1036,7 +1056,9 @@ p {
 }
 
 .contact-form {
-  background: var(--cream-white);
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(232, 180, 184, 0.25);
   padding: 4rem 3rem;
   border-radius: 25px;
   box-shadow: var(--shadow-soft);

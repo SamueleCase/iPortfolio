@@ -9,12 +9,12 @@ class AnimatedBackground {
         this.animationId = null;
 
         this.colors = [
-            'rgba(209, 156, 161, 0.15)', // primary-pink
-            'rgba(232, 180, 166, 0.12)', // rose-gold
-            'rgba(194, 132, 137, 0.18)', // accent-pink
-            'rgba(212, 175, 55, 0.10)',  // gold-accent
-            'rgba(176, 115, 120, 0.14)', // deep-pink
-            'rgba(244, 212, 214, 0.08)'  // soft-pink
+            'rgba(209, 156, 161, 0.35)', // primary-pink - increased visibility
+            'rgba(232, 180, 166, 0.28)', // rose-gold - increased visibility
+            'rgba(194, 132, 137, 0.40)', // accent-pink - increased visibility
+            'rgba(212, 175, 55, 0.25)',  // gold-accent - increased visibility
+            'rgba(176, 115, 120, 0.32)', // deep-pink - increased visibility
+            'rgba(244, 212, 214, 0.20)'  // soft-pink - increased visibility
         ];
 
         this.init();
@@ -52,19 +52,19 @@ class AnimatedBackground {
     }
 
     createParticles() {
-        const particleCount = Math.min(50, Math.floor(window.innerWidth / 30));
+        const particleCount = Math.min(80, Math.floor(window.innerWidth / 20)); // More particles
 
         for (let i = 0; i < particleCount; i++) {
             this.particles.push({
                 x: Math.random() * window.innerWidth,
                 y: Math.random() * window.innerHeight,
-                size: Math.random() * 4 + 1,
-                speedX: (Math.random() - 0.5) * 0.5,
-                speedY: (Math.random() - 0.5) * 0.5,
+                size: Math.random() * 8 + 3, // Larger particles (3-11px)
+                speedX: (Math.random() - 0.5) * 0.8, // Faster movement
+                speedY: (Math.random() - 0.5) * 0.8,
                 color: this.colors[Math.floor(Math.random() * this.colors.length)],
                 originalSize: 0,
                 pulsePhase: Math.random() * Math.PI * 2,
-                opacity: Math.random() * 0.5 + 0.1
+                opacity: Math.random() * 0.6 + 0.3 // Higher opacity (0.3-0.9)
             });
             this.particles[i].originalSize = this.particles[i].size;
         }
@@ -103,23 +103,23 @@ class AnimatedBackground {
             particle.x += particle.speedX;
             particle.y += particle.speedY;
 
-            // Mouse interaction
+            // Enhanced mouse interaction
             const dx = this.mousePosition.x - particle.x;
             const dy = this.mousePosition.y - particle.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
 
-            if (distance < 150) {
-                const force = (150 - distance) / 150;
-                particle.x -= dx * force * 0.01;
-                particle.y -= dy * force * 0.01;
+            if (distance < 200) { // Increased interaction radius
+                const force = (200 - distance) / 200;
+                particle.x -= dx * force * 0.02; // Stronger interaction
+                particle.y -= dy * force * 0.02;
             }
 
-            // Gentle floating motion
-            particle.x += Math.sin(time + index * 0.5) * 0.3;
-            particle.y += Math.cos(time + index * 0.3) * 0.2;
+            // Enhanced floating motion
+            particle.x += Math.sin(time + index * 0.5) * 0.5; // More noticeable movement
+            particle.y += Math.cos(time + index * 0.3) * 0.4;
 
-            // Pulse effect
-            particle.size = particle.originalSize + Math.sin(time * 2 + particle.pulsePhase) * 1;
+            // Enhanced pulse effect
+            particle.size = particle.originalSize + Math.sin(time * 2 + particle.pulsePhase) * 2;
 
             // Boundary wrapping
             if (particle.x < -10) particle.x = window.innerWidth + 10;
@@ -142,9 +142,9 @@ class AnimatedBackground {
                 const dy = particle.y - otherParticle.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 100) {
-                    this.ctx.strokeStyle = `rgba(209, 156, 161, ${0.05 * (1 - distance / 100)})`;
-                    this.ctx.lineWidth = 1;
+                if (distance < 150) { // Increased connection distance
+                    this.ctx.strokeStyle = `rgba(209, 156, 161, ${0.15 * (1 - distance / 150)})`; // More visible connections
+                    this.ctx.lineWidth = 1.5;
                     this.ctx.beginPath();
                     this.ctx.moveTo(particle.x, particle.y);
                     this.ctx.lineTo(otherParticle.x, otherParticle.y);
@@ -160,9 +160,9 @@ class AnimatedBackground {
             this.ctx.fillStyle = particle.color.replace(/[\d\.]+\)$/g, `${particle.opacity})`);
             this.ctx.fill();
 
-            // Add glow effect
+            // Enhanced glow effect
             this.ctx.shadowColor = particle.color;
-            this.ctx.shadowBlur = particle.size * 2;
+            this.ctx.shadowBlur = particle.size * 4; // Stronger glow
             this.ctx.fill();
             this.ctx.shadowBlur = 0;
         });
@@ -202,20 +202,20 @@ class FloatingElements {
     createFloatingElements() {
         const shapes = ['circle', 'triangle', 'square', 'diamond'];
         const colors = [
-            'rgba(209, 156, 161, 0.08)',
-            'rgba(232, 180, 166, 0.06)',
-            'rgba(194, 132, 137, 0.10)',
-            'rgba(212, 175, 55, 0.05)'
+            'rgba(209, 156, 161, 0.15)', // Increased visibility
+            'rgba(232, 180, 166, 0.12)',
+            'rgba(194, 132, 137, 0.18)',
+            'rgba(212, 175, 55, 0.10)'
         ];
 
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 12; i++) { // More floating elements
             const element = document.createElement('div');
             element.className = 'floating-shape';
             element.style.position = 'fixed';
             element.style.pointerEvents = 'none';
             element.style.zIndex = '-1';
 
-            const size = Math.random() * 60 + 20;
+            const size = Math.random() * 100 + 40; // Larger floating shapes
             const shape = shapes[Math.floor(Math.random() * shapes.length)];
             const color = colors[Math.floor(Math.random() * colors.length)];
 
